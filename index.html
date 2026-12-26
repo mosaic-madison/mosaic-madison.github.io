@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOSAIC: Madison’s Open Source &amp; AI Communities</title>
+<meta name="description" content="Open source and AI communities in Madison, Wisconsin.">
+<meta name="theme-color" content="#0e1519">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MOSAIC: Madison’s Open Source &amp; AI Communities">
+<meta property="og:description" content="Open source and AI communities in Madison, Wisconsin.">
+<!-- If the site moves to a new address, change it in the next line too. -->
+<meta property="og:image" content="https://mosaic-madison.github.io/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The MOSAIC logo spelled out in green tiles">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%229 9 58 58%22%3E%3Crect x=%229%22 y=%229%22 width=%2258%22 height=%2258%22 rx=%2210%22 fill=%22%230e1519%22/%3E%3Crect x=%2214%22 y=%2214%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%231f7a3d%22/%3E%3Crect x=%2254%22 y=%2214%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%23d3fbd9%22/%3E%3Crect x=%2214%22 y=%2224%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%231f7a3d%22/%3E%3Crect x=%2224%22 y=%2224%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%232f9e4c%22/%3E%3Crect x=%2244%22 y=%2224%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%239be9a8%22/%3E%3Crect x=%2254%22 y=%2224%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%23d3fbd9%22/%3E%3Crect x=%2214%22 y=%2234%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%231f7a3d%22/%3E%3Crect x=%2234%22 y=%2234%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%234bd06d%22/%3E%3Crect x=%2254%22 y=%2234%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%23d3fbd9%22/%3E%3Crect x=%2214%22 y=%2244%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%231f7a3d%22/%3E%3Crect x=%2254%22 y=%2244%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%23d3fbd9%22/%3E%3Crect x=%2214%22 y=%2254%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%231f7a3d%22/%3E%3Crect x=%2254%22 y=%2254%22 width=%228%22 height=%228%22 rx=%221%22 fill=%22%23d3fbd9%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap">
+<style>
+/* The page is one grid of tiles, 46 across. The logo lights some of them up.
+   Grid and logo are drawn at the same scale from the same corner, so they always line up. */
+:root { --tile: min(calc(100vw / 46), calc(100svh / 17)); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding-block: calc(var(--tile) * 2);
+  background: #0e1519;
+  color: #eafbee;
+  font-family: Manrope, system-ui, sans-serif;
+}
+html { background: #0e1519; }
+h1 { margin: 0; line-height: 0; position: relative; }
+.grid { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.logo { display: block; position: relative; width: calc(var(--tile) * 41.8); height: calc(var(--tile) * 6.8); }
+.logo path { stroke-width: 2; stroke-linejoin: round; }
+main { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 48px; width: calc(var(--tile) * 41.8); margin-top: max(calc(var(--tile) * 2.2), 36px); }
+p { margin: 0; font-size: clamp(1.625rem, calc(var(--tile) * 1.6), 3.75rem); line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+a { display: inline-block; padding-block: 11px; color: #9be9a8; font-size: clamp(1.125rem, calc(var(--tile) * .75), 1.625rem); font-weight: 700; text-underline-offset: 5px; }
+a:hover { color: #eafbee; }
+a:focus-visible { outline: 3px solid #40c463; outline-offset: 4px; }
+/* On load, the tiles fill in left to right like a year of commits. Plays once. */
+@media (prefers-reduced-motion: no-preference) {
+  .logo path { animation: commit .45s ease-out backwards; }
+}
+@keyframes commit { from { opacity: 0; } 30% { opacity: 1; fill: #c9ffd2; stroke: #c9ffd2; } }
+</style>
+</head>
+<body>
+<h1>
+  <svg class="grid" viewBox="0 0 418 68" aria-hidden="true"><path fill="none" stroke="#141e22" stroke-width="8" stroke-dasharray="8 2" d="M-200 -646h800M-200 -636h800M-200 -626h800M-200 -616h800M-200 -606h800M-200 -596h800M-200 -586h800M-200 -576h800M-200 -566h800M-200 -556h800M-200 -546h800M-200 -536h800M-200 -526h800M-200 -516h800M-200 -506h800M-200 -496h800M-200 -486h800M-200 -476h800M-200 -466h800M-200 -456h800M-200 -446h800M-200 -436h800M-200 -426h800M-200 -416h800M-200 -406h800M-200 -396h800M-200 -386h800M-200 -376h800M-200 -366h800M-200 -356h800M-200 -346h800M-200 -336h800M-200 -326h800M-200 -316h800M-200 -306h800M-200 -296h800M-200 -286h800M-200 -276h800M-200 -266h800M-200 -256h800M-200 -246h800M-200 -236h800M-200 -226h800M-200 -216h800M-200 -206h800M-200 -196h800M-200 -186h800M-200 -176h800M-200 -166h800M-200 -156h800M-200 -146h800M-200 -136h800M-200 -126h800M-200 -116h800M-200 -106h800M-200 -96h800M-200 -86h800M-200 -76h800M-200 -66h800M-200 -56h800M-200 -46h800M-200 -36h800M-200 -26h800M-200 -16h800M-200 -6h800M-200 4h800M-200 14h800M-200 24h800M-200 34h800M-200 44h800M-200 54h800M-200 64h800M-200 74h800M-200 84h800M-200 94h800M-200 104h800M-200 114h800M-200 124h800M-200 134h800M-200 144h800M-200 154h800M-200 164h800M-200 174h800M-200 184h800M-200 194h800M-200 204h800M-200 214h800M-200 224h800M-200 234h800M-200 244h800M-200 254h800M-200 264h800M-200 274h800M-200 284h800M-200 294h800M-200 304h800M-200 314h800M-200 324h800M-200 334h800M-200 344h800M-200 354h800M-200 364h800M-200 374h800M-200 384h800M-200 394h800M-200 404h800M-200 414h800M-200 424h800M-200 434h800M-200 444h800M-200 454h800M-200 464h800M-200 474h800M-200 484h800M-200 494h800M-200 504h800M-200 514h800M-200 524h800M-200 534h800M-200 544h800M-200 554h800M-200 564h800M-200 574h800M-200 584h800M-200 594h800M-200 604h800M-200 614h800M-200 624h800M-200 634h800M-200 644h800M-200 654h800M-200 664h800M-200 674h800M-200 684h800M-200 694h800M-200 704h800M-200 714h800M-200 724h800M-200 734h800M-200 744h800M-200 754h800"/></svg>
+  <svg class="logo" viewBox="0 0 418 68" role="img" aria-label="MOSAIC">
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:20ms" d="M1 1h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:28ms" d="M1 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:42ms" d="M1 31h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:70ms" d="M11 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:84ms" d="M11 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:110ms" d="M1 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:124ms" d="M1 61h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:140ms" d="M21 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:146ms" d="M11 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:160ms" d="M11 61h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:166ms" d="M21 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:182ms" d="M31 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:188ms" d="M21 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:278ms" d="M31 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:336ms" d="M51 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:342ms" d="M51 31h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:348ms" d="M51 21h6v6h-6zM41 61h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:392ms" d="M61 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:418ms" d="M61 31h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:448ms" d="M71 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:502ms" d="M71 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:574ms" d="M101 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:742ms" d="M131 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:756ms" d="M131 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:804ms" d="M131 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:812ms" d="M141 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:924ms" d="M161 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:980ms" d="M171 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:986ms" d="M171 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1008ms" d="M171 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1042ms" d="M171 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1106ms" d="M191 31h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1120ms" d="M191 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1132ms" d="M191 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1134ms" d="M201 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1260ms" d="M221 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1266ms" d="M211 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1288ms" d="M221 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1414ms" d="M241 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1498ms" d="M261 31h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1694ms" d="M301 11h6v6h-6zM291 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1750ms" d="M311 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1848ms" d="M321 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1974ms" d="M351 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:1988ms" d="M351 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2030ms" d="M351 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2056ms" d="M351 41h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2086ms" d="M361 51h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2156ms" d="M381 21h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2238ms" d="M391 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2294ms" d="M401 11h6v6h-6z"/>
+    <path fill="#40c463" stroke="#40c463" style="animation-delay:2386ms" d="M411 51h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:14ms" d="M1 11h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:138ms" d="M11 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:152ms" d="M11 41h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:154ms" d="M21 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:188ms" d="M31 1h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:222ms" d="M21 51h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:224ms" d="M41 1h6v6h-6zM31 41h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:252ms" d="M41 21h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:280ms" d="M41 41h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:350ms" d="M51 51h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:460ms" d="M71 21h6v6h-6zM61 61h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:490ms" d="M81 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:518ms" d="M81 51h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:608ms" d="M91 61h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:902ms" d="M151 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:1014ms" d="M171 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:1462ms" d="M251 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:1566ms" d="M271 11h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:1706ms" d="M291 31h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:1918ms" d="M341 11h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:1994ms" d="M341 51h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:2050ms" d="M361 11h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:2204ms" d="M381 41h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:2294ms" d="M391 51h6v6h-6z"/>
+    <path fill="#9be9a8" stroke="#9be9a8" style="animation-delay:2330ms" d="M401 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:96ms" d="M1 41h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:196ms" d="M31 21h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:250ms" d="M31 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:306ms" d="M41 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:314ms" d="M41 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:350ms" d="M61 11h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:502ms" d="M81 11h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:588ms" d="M101 21h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:726ms" d="M111 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:798ms" d="M131 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:810ms" d="M131 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1190ms" d="M201 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1210ms" d="M211 11h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1274ms" d="M221 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1392ms" d="M241 21h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1414ms" d="M251 11h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1470ms" d="M261 11h6v6h-6zM251 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1526ms" d="M261 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1588ms" d="M271 41h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1652ms" d="M291 21h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1720ms" d="M291 41h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1722ms" d="M301 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1818ms" d="M311 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1820ms" d="M321 21h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1862ms" d="M321 51h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:1874ms" d="M321 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:2022ms" d="M351 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:2170ms" d="M381 31h6v6h-6z"/>
+    <path fill="#30a14e" stroke="#30a14e" style="animation-delay:2350ms" d="M411 11h6v6h-6z"/>
+  </svg>
+</h1>
+<main>
+  <p>Madison’s Open Source <br>&amp; AI Communities</p>
+  <a href="https://www.linkedin.com/company/mosaic-madison/">Follow on LinkedIn</a>
+</main>
+</body>
+</html>
